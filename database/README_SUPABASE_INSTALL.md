@@ -24,3 +24,14 @@ This single file creates the initial G-UP schema and inserts the identities of a
 - No XCOM photon dataset is included. Photon data must be imported separately with source, version, units, validation, and licensing metadata.
 - Public read policies are configured for reference tables. Public write access is not granted. Simulation, experiment, and import-log tables are not opened to anonymous public reads.
 - This creates the database layer only. It does not deploy a website, user interface, compute service, MCNP, or Geant4.
+
+
+## Next migration: XCOM controlled import pipeline
+
+After the initial installer has been executed successfully in Supabase, run:
+
+- `gup_xcom_pipeline_v1_2.sql`
+
+This migration creates private staging tables, batch validation, and a controlled import function. Imported records remain `unverified`; they are not automatically approved for scientific calculations. It does not download XCOM data by itself.
+
+Do not run this migration before the initial installer. Do not use the legacy `xcom_data_import_v09.sql` or `xcom_staging_v10.sql` on top of the unified schema; they target an older, incompatible schema.
